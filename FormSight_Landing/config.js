@@ -11,8 +11,8 @@ window.SITE_CONFIG = {
   heroEyebrow: "AI-POWERED · REAL-TIME · 7 EXERCISES",
   footerText: "© 2026 PoseCoach AI — Real-Time Gym & Form Trainer",
 
-  // Live Streamlit App URL (replace with your deployed Streamlit Cloud URL for production)
-  liveAppUrl: "http://localhost:8501",
+  // Live Streamlit App URL
+  liveAppUrl: "https://posecoach-ai.streamlit.app/",
 
   // Dummy Gallery Photos (replace files in IMGs/ or swap with your real image URLs)
   galleryImages: {
