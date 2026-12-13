@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoseCoach AI — Real-Time Gym &amp; Form Trainer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="nav" id="topNav">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-bracket">(</span><span data-config="brandNameUpper">POSECOACH AI</span><span class="logo-bracket">)</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#visuals">Gallery</a>
+        <a href="#exercises">Exercises</a>
+        <a href="#demo">Demo</a>
+        <a href="#architecture">Tech Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="http://localhost:8501" target="_blank" rel="noopener noreferrer" class="nav-cta" data-config-href="liveAppUrl">
+          Try It Live
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MOBILE DRAWER -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="#visuals" class="drawer-link">Gallery</a>
+      <a href="#exercises" class="drawer-link">7 Exercises</a>
+      <a href="#demo" class="drawer-link">Live Demo</a>
+      <a href="#architecture" class="drawer-link">Tech Stack</a>
+      <a href="#contact" class="drawer-link">Contact</a>
+      <a href="http://localhost:8501" target="_blank" rel="noopener noreferrer" class="btn-primary drawer-cta" data-config-href="liveAppUrl">
+        Launch Live Coach →
+      </a>
+    </div>
+
+    <!-- HERO SECTION (DARK CONTRAST) -->
+    <section class="section-dark hero" id="hero">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            <span data-config="heroEyebrow">AI-POWERED · REAL-TIME · 7 EXERCISES</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-kicker" data-config="brandName">PoseCoach AI</span>
+            YOUR FORM.<br />
+            ANALYZED.<br />
+            <span class="accent-text">CORRECTED LIVE.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Computer vision that watches every rep through your webcam, counts sets automatically,
+            and delivers instant AI voice coaching cues in real time.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="http://localhost:8501" target="_blank" rel="noopener noreferrer" class="btn-primary" id="cta-button" data-config-href="liveAppUrl">
+              <span>Try It Live</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#demo-video" class="btn-ghost-dark">WATCH DEMO ↓</a>
+          </div>
+        </div>
+
+        <!-- LIVE TELEMETRY HUD PREVIEW -->
+        <div class="hero-hud-card" aria-label="Interactive Live Pose Telemetry Preview">
+          <div class="hud-header">
+            <div class="hud-badge">
+              <span class="pulse-dot"></span>
+              <span>LIVE POSE TELEMETRY</span>
+            </div>
+            <span class="hud-mode" id="hudExerciseLabel">SQUATS · SIDE VIEW</span>
+          </div>
+
+          <div class="hud-stage">
+            <div class="hud-scan-line" aria-hidden="true"></div>
+            <svg class="hud-skeleton" viewBox="0 0 280 240" fill="none" aria-hidden="true">
+              <!-- Reference ground line -->
+              <line x1="20" y1="215" x2="260" y2="215" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4" />
+              <!-- Pose skeleton animated via JS -->
+              <g id="skeletonRig" stroke="#FF4D00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <line id="boneTorso" x1="125" y1="68" x2="112" y2="128" />
+                <line id="boneThigh" x1="112" y1="128" x2="152" y2="162" />
+                <line id="boneShin" x1="152" y1="162" x2="146" y2="212" />
+                <line id="boneArm" x1="125" y1="74" x2="166" y2="96" />
+              </g>
+              <g id="skeletonJoints" fill="#FFFFFF" stroke="#FF4D00" stroke-width="2.5">
+                <circle id="jointHead" cx="132" cy="44" r="11" fill="none" stroke="#FFFFFF" stroke-width="2.5" />
+                <circle id="jointShoulder" cx="125" cy="68" r="5" />
+                <circle id="jointHip" cx="112" cy="128" r="5" />
+                <circle id="jointKnee" cx="152" cy="162" r="5" />
+                <circle id="jointAnkle" cx="146" cy="212" r="5" />
+                <circle id="jointHand" cx="166" cy="96" r="4.5" />
+              </g>
+              <!-- Angle arc indicator -->
+              <text id="hudAngleCallout" x="164" y="166" fill="#FF4D00" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">94°</text>
+            </svg>
+
+            <div class="hud-metrics-overlay">
+              <div class="hud-pill">
+                <span class="hud-pill-label">KNEE</span>
+                <span class="hud-pill-val" id="hudPrimaryAngle">94°</span>
+              </div>
+              <div class="hud-pill">
+                <span class="hud-pill-label">BACK</span>
+                <span class="hud-pill-val" id="hudSecondaryAngle">158°</span>
+              </div>
+              <div class="hud-pill status-good">
+                <span class="hud-pill-label">STATUS</span>
+                <span class="hud-pill-val" id="hudFormStatus">GOOD DEPTH</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-footer">
+            <div class="hud-rep-box">
+              <span class="hud-rep-label">SET PROGRESS</span>
+              <strong class="hud-rep-val" id="hudRepCounter">8 / 10 REPS</strong>
+            </div>
+            <div class="hud-voice-toast">
+              <span class="voice-tag">🔊 AI COACH</span>
+              <p id="hudVoiceText">"Solid depth! Keep your chest proud and drive up."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KINETIC METRICS STRIP (Verified Codebase Figures) -->
+      <div class="container">
+        <div class="metrics-strip">
+          <div class="metric">
+            <span class="metric-val">7</span>
+            <span class="metric-label">Supported Exercises</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">33</span>
+            <span class="metric-label">MediaPipe Landmarks</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">0.70</span>
+            <span class="metric-label">Min Pose Confidence</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">5<span class="unit">s</span></span>
+            <span class="metric-label">Voice Cue Cooldown</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION (CRISP LIGHT CONTRAST) -->
+    <section class="section-light visuals" id="visuals">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">// GALLERY</span>
+            <h2 class="section-title">Built for <em>real athletes</em></h2>
+          </div>
+          <p class="section-side-note">
+            Real-time posture, joint-angle, and rep analysis across compound and isolation movements.
+          </p>
+        </div>
+
+        <div class="card-grid" id="galleryGrid">
+          <!-- Card 1 -->
+          <article class="img-card">
+            <div class="card-media">
+              <img data-config-src="galleryImages.card1" alt="Squat depth and back angle analysis" />
+              <div class="card-svg-fallback">
+                <svg viewBox="0 0 180 120" fill="none"><line x1="20" y1="104" x2="160" y2="104" stroke="#E2E2DE"/><polyline points="78,24 70,58 106,68 98,102" stroke="#FF4D00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="24" r="4" fill="#0D0D0D"/><circle cx="70" cy="58" r="4" fill="#0D0D0D"/><circle cx="106" cy="68" r="5" fill="#FF4D00"/><circle cx="98" cy="102" r="4" fill="#0D0D0D"/></svg>
+                <span>01 · SQUAT DEPTH HUD</span>
+              </div>
+              <div class="card-scan-line"></div>
+              <div class="card-corner tl"></div><div class="card-corner tr"></div>
+              <div class="card-corner bl"></div><div class="card-corner br"></div>
+            </div>
+            <div class="card-meta">
+              <span class="card-tag">01 // SQUATS</span>
+              <h3>Depth & Forward-Lean Guard</h3>
+              <p>Tracks knee flexion (&lt;100° bottom) and torso back angle in real time.</p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="img-card">
+            <div class="card-media">
+              <img data-config-src="galleryImages.card2" alt="Romanian Deadlift hip hinge feedback" />
+              <div class="card-svg-fallback">
+                <svg viewBox="0 0 180 120" fill="none"><line x1="20" y1="104" x2="160" y2="104" stroke="#E2E2DE"/><polyline points="122,42 74,56 82,82 82,102" stroke="#FF4D00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="42" r="4" fill="#0D0D0D"/><circle cx="74" cy="56" r="5" fill="#FF4D00"/><circle cx="82" cy="82" r="4" fill="#0D0D0D"/><circle cx="82" cy="102" r="4" fill="#0D0D0D"/></svg>
+                <span>02 · RDL HIP HINGE</span>
+              </div>
+              <div class="card-scan-line"></div>
+              <div class="card-corner tl"></div><div class="card-corner tr"></div>
+              <div class="card-corner bl"></div><div class="card-corner br"></div>
+            </div>
+            <div class="card-meta">
+              <span class="card-tag">02 // ROMANIAN DEADLIFTS</span>
+              <h3>Posterior-Chain Hinge Detection</h3>
+              <p>Measures hip hinge lockout and flags excessive knee bend (&lt;135°).</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="img-card">
+            <div class="card-media">
+              <img data-config-src="galleryImages.card3" alt="Push-up plank body alignment check" />
+              <div class="card-svg-fallback">
+                <svg viewBox="0 0 180 120" fill="none"><line x1="20" y1="104" x2="160" y2="104" stroke="#E2E2DE"/><polyline points="38,100 44,64 94,74 144,96" stroke="#FF4D00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="100" r="4" fill="#0D0D0D"/><circle cx="44" cy="64" r="4" fill="#0D0D0D"/><circle cx="94" cy="74" r="5" fill="#FF4D00"/><circle cx="144" cy="96" r="4" fill="#0D0D0D"/></svg>
+                <span>03 · PUSH-UP ALIGNMENT</span>
+              </div>
+              <div class="card-scan-line"></div>
+              <div class="card-corner tl"></div><div class="card-corner tr"></div>
+              <div class="card-corner bl"></div><div class="card-corner br"></div>
+            </div>
+            <div class="card-meta">
+              <span class="card-tag">03 // PUSH-UPS</span>
+              <h3>Hip Sag & Plank Line Analysis</h3>
+              <p>Detects elbow depth (&lt;90°), sagging hips, or piked posture instantly.</p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="img-card">
+            <div class="card-media">
+              <img data-config-src="galleryImages.card4" alt="Biceps curl elbow stability and swing detection" />
+              <div class="card-svg-fallback">
+                <svg viewBox="0 0 180 120" fill="none"><line x1="20" y1="104" x2="160" y2="104" stroke="#E2E2DE"/><polyline points="90,22 90,62 110,44" stroke="#FF4D00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="90" y1="22" x2="90" y2="94" stroke="#0D0D0D" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="90" cy="22" r="4" fill="#0D0D0D"/><circle cx="90" cy="62" r="5" fill="#FF4D00"/><circle cx="110" cy="44" r="4" fill="#0D0D0D"/></svg>
+                <span>04 · CURL SWING CHECK</span>
+              </div>
+              <div class="card-scan-line"></div>
+              <div class="card-corner tl"></div><div class="card-corner tr"></div>
+              <div class="card-corner bl"></div><div class="card-corner br"></div>
+            </div>
+            <div class="card-meta">
+              <span class="card-tag">04 // BICEPS CURLS</span>
+              <h3>Elbow Drift & Torso Momentum</h3>
+              <p>Monitors upper-arm drift and torso swing angle (&gt;15° lean).</p>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="img-card">
+            <div class="card-media">
+              <img data-config-src="galleryImages.card5" alt="Overhead shoulder press extension and arch check" />
+              <div class="card-svg-fallback">
+                <svg viewBox="0 0 180 120" fill="none"><line x1="20" y1="104" x2="160" y2="104" stroke="#E2E2DE"/><polyline points="68,16 74,40 84,56 84,96" stroke="#FF4D00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="112,16 106,40 96,56 96,96" stroke="#FF4D00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="40" r="4" fill="#0D0D0D"/><circle cx="106" cy="40" r="4" fill="#0D0D0D"/></svg>
+                <span>05 · OVERHEAD EXTENSION</span>
+              </div>
+              <div class="card-scan-line"></div>
+              <div class="card-corner tl"></div><div class="card-corner tr"></div>
+              <div class="card-corner bl"></div><div class="card-corner br"></div>
+            </div>
+            <div class="card-meta">
+              <span class="card-tag">05 // SHOULDER PRESS</span>
+              <h3>Lockout & Lower-Back Arch Guard</h3>
+              <p>Tracks overhead elbow extension (&gt;160°) and lumbar arch severity.</p>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="img-card">
+            <div class="card-media">
+              <img data-config-src="galleryImages.card6" alt="Lateral raise abduction and torso swing feedback" />
+              <div class="card-svg-fallback">
+                <svg viewBox="0 0 180 120" fill="none"><line x1="20" y1="104" x2="160" y2="104" stroke="#E2E2DE"/><polyline points="32,48 76,46 104,46 148,48" stroke="#FF4D00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="90" y1="46" x2="90" y2="96" stroke="#0D0D0D" stroke-width="3"/><circle cx="32" cy="48" r="4" fill="#0D0D0D"/><circle cx="148" cy="48" r="4" fill="#0D0D0D"/><circle cx="76" cy="46" r="4.5" fill="#FF4D00"/><circle cx="104" cy="46" r="4.5" fill="#FF4D00"/></svg>
+                <span>06 · LATERAL RAISES</span>
+              </div>
+              <div class="card-scan-line"></div>
+              <div class="card-corner tl"></div><div class="card-corner tr"></div>
+              <div class="card-corner bl"></div><div class="card-corner br"></div>
+            </div>
+            <div class="card-meta">
+              <span class="card-tag">06 // LATERAL RAISES (DUMBBELL)</span>
+              <h3>Shoulder Abduction &amp; Swing Check</h3>
+              <p>Tracks arm elevation (&gt;75° / &lt;30°), elbow bend (&lt;130°), and torso swing (&gt;15°).</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-EXERCISE INTERACTIVE CAROUSEL / INSPECTOR (LIGHT) -->
+    <section class="section-light exercises-section" id="exercises">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">// 7 SUPPORTED EXERCISES</span>
+            <h2 class="section-title">Every rep <em>verified</em></h2>
+          </div>
+          <div class="filter-pills" id="exerciseFilters" role="tablist" aria-label="Filter exercises by camera view">
+            <button class="filter-btn active" data-filter="all">All (7)</button>
+            <button class="filter-btn" data-filter="Side View">Side View (4)</button>
+            <button class="filter-btn" data-filter="Front View">Front View (3)</button>
+          </div>
+        </div>
+
+        <div class="exercise-carousel" id="exerciseCards"></div>
+
+        <div class="exercise-inspector" id="exerciseInspector" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- DEMO VIDEO SECTION (DARK CONTRAST) -->
+    <section class="section-dark demo" id="demo">
+      <div class="container">
+        <div class="section-header center-header">
+          <span class="section-tag">// DEMO</span>
+          <h2 class="section-title">See it in <em>action</em></h2>
+          <p class="section-desc">
+            Watch the AI detect landmarks, count reps, and speak corrective cues in real time. No wearables required — just your webcam.
+          </p>
+        </div>
+
+        <div class="video-wrapper" id="demo-video">
+          <div class="video-glow" aria-hidden="true"></div>
+          <div class="video-container" id="videoContainer">
+            <div class="video-corner tl"></div>
+            <div class="video-corner tr"></div>
+            <div class="video-corner bl"></div>
+            <div class="video-corner br"></div>
+            <div class="video-status">
+              <span class="pulse-dot"></span>
+              <span>DEMO</span>
+            </div>
+
+            <video id="demoVideoEl" controls playsinline></video>
+            <iframe id="demoIframeEl" allowfullscreen title="Live Demo Video" style="display: none"></iframe>
+
+            <div class="video-fallback" id="videoFallback" style="display: none">
+              <div class="play-ring">
+                <div class="play-btn">▶</div>
+              </div>
+              <h3>Live Demo Preview</h3>
+              <p>
+                Demo playback is currently unavailable. Launch the live trainer to try real-time pose tracking and voice coaching directly in your browser.
+              </p>
+              <a href="http://localhost:8501" target="_blank" rel="noopener noreferrer" class="btn-primary" data-config-href="liveAppUrl">
+                Open Live App Instead →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 CORE FEATURES ROW -->
+        <div class="feature-row">
+          <div class="feature">
+            <span class="feature-icon">⬡</span>
+            <strong>Pose Detection</strong>
+            <p>33-point MediaPipe Pose Landmarker running live at video frame rate.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">⬡</span>
+            <strong>Audio Feedback</strong>
+            <p>Proactive spoken coaching cues generated by Groq LLM + gTTS.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">⬡</span>
+            <strong>Rep Counter</strong>
+            <p>Angle-threshold state machines automatically track reps and completed sets.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">⬡</span>
+            <strong>Works in Real-time</strong>
+            <p>Low-latency browser camera streaming with daily workout history tracking.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE / RESUME HIGHLIGHTS (LIGHT CONTRAST) -->
+    <section class="section-light arch-section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">// ENGINEERING PIPELINE</span>
+            <h2 class="section-title">How it <em>works</em></h2>
+          </div>
+          <p class="section-side-note">
+            Built with Python, Streamlit, WebRTC, MediaPipe, OpenCV, Groq LLM, and Text-to-Speech.
+          </p>
+        </div>
+
+        <div class="pipeline-grid">
+          <div class="pipe-step">
+            <span class="pipe-num">01</span>
+            <h3>Live Webcam Streaming</h3>
+            <p>Browser camera frames stream continuously over WebRTC with no extra hardware or wearables required.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">02</span>
+            <h3>MediaPipe Pose Tracking</h3>
+            <p>Tracks 33 full-body landmarks at 0.70 minimum confidence and renders real-time skeleton overlays.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">03</span>
+            <h3>Biomechanical Rep Engine</h3>
+            <p>Seven dedicated exercise analyzers calculate 2D joint angles to count reps, track sets, and detect posture errors.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">04</span>
+            <h3>AI Voice &amp; Workout Logs</h3>
+            <p>Delivers concise 10–15 word spoken coaching cues on a 5s cooldown and saves daily rep and set summaries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & FOOTER (DARK CONTRAST) -->
+    <section class="section-dark contact" id="contact">
+      <div class="container contact-inner">
+        <span class="section-tag">// LET'S CONNECT</span>
+        <h2 class="contact-title">
+          <span data-config="contactHeadlinePrefix">Built by an engineer.</span><br />
+          <em data-config="contactHeadlineAccent">Backed by biomechanics.</em>
+        </h2>
+        <p class="contact-desc" data-config="contactDescription">
+          Open to opportunities in Machine Learning, Computer Vision, and Full-Stack AI Engineering.
+        </p>
+
+        <div class="social-grid">
+          <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer" class="social-btn" data-config-href="socialLinks.github" aria-label="GitHub">
+            <span class="social-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </span>
+            <span>GitHub</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/your-linkedin-profile/" target="_blank" rel="noopener noreferrer" class="social-btn" data-config-href="socialLinks.linkedin" aria-label="LinkedIn">
+            <span class="social-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </span>
+            <span>LinkedIn</span>
+          </a>
+
+          <a href="mailto:aniketchate50@gmail.com" id="emailBtn" class="social-btn" data-config-href="socialLinks.email" aria-label="Email">
+            <span class="social-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+              </svg>
+            </span>
+            <span>Email</span>
+          </a>
+        </div>
+
+        <div class="email-strip" id="emailStrip">
+          <span class="email-address" id="emailDisplayText">aniketchate50@gmail.com</span>
+          <span class="email-actions">
+            <button type="button" class="email-mini-btn" id="copyEmailBtn">Copy</button>
+            <a href="https://mail.google.com/mail/?view=cm&to=aniketchate50@gmail.com" target="_blank" rel="noopener noreferrer" class="email-mini-btn accent" id="gmailComposeLink">Open Gmail →</a>
+          </span>
+        </div>
+
+        <footer class="footer">
+          <span data-config="footerText">© 2026 PoseCoach AI — Real-Time Gym &amp; Form Trainer</span>
+          <a href="#hero" class="back-to-top">BACK TO TOP ↑</a>
+        </footer>
+      </div>
+    </section>
+
+    <!-- STICKY LAUNCH PILL -->
+    <div class="sticky-launch" id="stickyLaunch" aria-hidden="true">
+      <span class="sticky-label">Ready to train with AI?</span>
+      <a href="http://localhost:8501" target="_blank" rel="noopener noreferrer" class="sticky-btn" data-config-href="liveAppUrl">
+        Launch Live App →
+      </a>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
